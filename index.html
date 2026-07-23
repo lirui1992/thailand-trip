@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>曼谷 · 清迈 — 暹罗双城记</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#7BA5A8;--rust:#B07B5F;--indigo:#5B7B94;--moon:#F2EFEA;--bamboo:#8B9E82;
+  --ink:#2D2D2D;--ink2:#555;--ink3:#888;--ink4:#B5B0A8;
+  --paper:#F6F4F0;--card:#FFFEFB;--warm:#FAF6F0;
+  --line:rgba(0,0,0,.07);--radius:10px;
+  --d1:#B08E5A;--d2:#9E7B65;--d3:#6E9176;--d4:#8878A0;--d5:#B07070;--d6:#5B7B94;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans SC',-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:15px}
+
+.hero{padding:56px 24px 44px;text-align:center;background:linear-gradient(180deg,var(--warm) 0%,var(--paper) 100%);position:relative;overflow:hidden}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><g fill='none' stroke='%232D2D2D' stroke-width='1'><path d='M2 2h14v14h-8v-8h2v2M32 2h14v14h-8v-8h2v2M2 32h14v14h-8v-8h2v2M32 32h14v14h-8v-8h2v2'/></g></svg>");
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at center, transparent 15%, rgba(0,0,0,.3) 40%, #000 75%);
+  mask-image:radial-gradient(ellipse at center, transparent 15%, rgba(0,0,0,.3) 40%, #000 75%);
+}
+.hero::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent 0%,var(--rust) 20%,var(--indigo) 50%,var(--bamboo) 80%,transparent 100%);
+  opacity:.3;
+}
+.hero-deco{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:24px;position:relative}
+.hero-deco .line{width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--ink4),transparent)}
+.hero-deco .orn{width:14px;height:14px;position:relative;opacity:.5}
+.hero-deco .orn::before{content:'';position:absolute;inset:0;border:1px solid var(--rust);transform:rotate(45deg)}
+.hero-deco .orn::after{content:'';position:absolute;inset:4px;background:var(--rust);border-radius:50%;opacity:.4}
+.hero-deco i{font-style:normal;font-size:.72em;color:var(--ink3);letter-spacing:4px}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:2.2em;font-weight:700;letter-spacing:10px;color:var(--ink);position:relative;line-height:1.4}
+.hero .sub{font-size:.86em;color:var(--ink3);letter-spacing:3px;margin-top:10px;position:relative}
+.hero .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:22px;position:relative}
+.hero .badge{padding:5px 14px;font-size:.68em;color:var(--ink3);letter-spacing:1px;background:rgba(255,254,251,.85);border-radius:20px;box-shadow:0 1px 4px rgba(0,0,0,.04);backdrop-filter:blur(4px)}
+
+.tabs-wrap{position:sticky;top:0;z-index:900;background:rgba(246,244,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:none;gap:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:12px 14px;font-size:.74em;cursor:pointer;color:var(--ink4);transition:.25s;white-space:nowrap;letter-spacing:1.5px;border-radius:6px 6px 0 0;position:relative}
+.tab:hover{color:var(--ink2)}
+.tab.active{color:var(--ink);font-weight:600;background:var(--card)}
+
+.container{max-width:720px;margin:0 auto;padding:20px 16px}
+
+.day-section{display:none;animation:fadeIn .4s}
+.day-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.day-header{display:flex;gap:16px;align-items:flex-start;padding:20px 0 18px;margin-bottom:0;position:relative}
+.day-header::after{content:'';position:absolute;bottom:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,var(--ink4) 0%,transparent 60%);opacity:.4}
+.day-accent{width:4px;border-radius:2px;min-height:48px;flex-shrink:0;margin-top:2px;position:relative}
+.day-accent::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;height:8px;background:inherit;border-radius:50%;opacity:.35}
+.day-accent::after{content:'';position:absolute;bottom:-2px;left:-2px;right:-2px;height:8px;background:inherit;border-radius:50%;opacity:.35}
+.day-header-text{flex:1}
+.day-header-text h2{font-family:'Noto Serif SC',serif;font-size:1.1em;font-weight:600;letter-spacing:2px}
+.day-header-text .date{font-size:.72em;color:var(--ink3);margin-top:2px;letter-spacing:1.5px}
+.day-header-text .route{font-size:.7em;color:var(--ink4);margin-top:1px;letter-spacing:.5px}
+
+.card{background:var(--card);border-radius:var(--radius);padding:18px 20px;margin:12px 0;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.card h4{font-family:'Noto Serif SC',serif;font-size:.84em;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:1px}
+.card p,.card li{font-size:.8em;color:var(--ink2);line-height:1.8}
+.card ul{padding-left:16px}
+.card ol{padding-left:20px}
+
+.summary{border-radius:var(--radius);padding:0;margin:12px 0;overflow:hidden;position:relative}
+.summary-bar{height:3px}
+.summary-body{padding:18px 20px;position:relative}
+.summary-body::after{
+  content:'';position:absolute;top:12px;right:12px;width:28px;height:28px;opacity:.16;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g fill='none' stroke='%232D2D2D' stroke-width='1'><rect x='2' y='2' width='24' height='24'/><rect x='7' y='7' width='14' height='14'/><rect x='12' y='12' width='4' height='4'/></g></svg>");
+  background-repeat:no-repeat;
+}
+.summary-body .st{font-family:'Noto Serif SC',serif;font-size:.8em;margin-bottom:6px;letter-spacing:2px;position:relative;padding-left:14px}
+.summary-body .st::before{content:'';position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:1px;transform:rotate(45deg);background:currentColor;opacity:.5}
+.summary-body p{font-size:.82em;color:var(--ink2);position:relative;z-index:1}
+.summary.bg-d1{background:#F5F0E6}.summary.bg-d1 .st{color:var(--d1)}
+.summary.bg-d2{background:#F5EDE7}.summary.bg-d2 .st{color:var(--d2)}
+.summary.bg-d3{background:#EBF2EC}.summary.bg-d3 .st{color:var(--d3)}
+.summary.bg-d4{background:#EFEBF4}.summary.bg-d4 .st{color:var(--d4)}
+.summary.bg-d5{background:#F5EBEB}.summary.bg-d5 .st{color:var(--d5)}
+.summary.bg-d6{background:#E9EFF5}.summary.bg-d6 .st{color:var(--d6)}
+
+.xhs{background:var(--warm);border-radius:var(--radius);padding:14px 18px;margin:10px 0;border:1px solid rgba(176,123,95,.08)}
+.xhs .xt{font-size:.68em;color:var(--rust);letter-spacing:2px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.xhs .xt::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,#FF6B6B,#FF2442);flex-shrink:0}
+.xhs .xc{font-size:.76em;color:var(--ink3);line-height:1.85}
+
+.tl-wrap{background:var(--card);border-radius:var(--radius);padding:18px 20px 12px 20px;margin:10px 0;box-shadow:0 1px 6px rgba(0,0,0,.03);position:relative;overflow:hidden}
+.tl-wrap::before{
+  content:'';position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;opacity:.04;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%232D2D2D' stroke-width='.8'><circle cx='60' cy='60' r='50'/><circle cx='60' cy='60' r='35'/><circle cx='60' cy='60' r='20'/><path d='M60 10 Q75 30 60 60 Q45 90 60 110'/><path d='M10 60 Q30 75 60 60 Q90 45 110 60'/><path d='M25 25 Q60 45 95 95'/><path d='M95 25 Q60 45 25 95'/></g></svg>");
+  background-repeat:no-repeat;
+}
+.tl-wrap-title{font-family:'Noto Serif SC',serif;font-size:.76em;color:var(--ink4);letter-spacing:2px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative;z-index:1;display:flex;align-items:center;gap:6px}
+.tl-wrap-title::before{content:'';width:4px;height:12px;background:var(--ink4);opacity:.4;border-radius:1px}
+
+.timeline{padding:0 0 4px 24px;position:relative}
+.timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:12px;width:1.5px;background:linear-gradient(to bottom,var(--ink4) 0%,transparent 100%)}
+.tl-item{position:relative;margin-bottom:22px;padding-left:22px}
+.tl-item::before{content:'';position:absolute;left:-22px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ink4);z-index:1}
+.tl-item.highlight::before{width:9px;height:9px;left:-23px;top:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 3px rgba(123,165,168,.15)}
+.tl-item.drive::before{background:var(--bamboo)}
+.tl-item.food::before{background:var(--rust);box-shadow:0 0 0 3px rgba(176,123,95,.1)}
+.tl-time{font-size:.7em;color:var(--ink4);letter-spacing:.5px}
+.tl-title{font-size:.88em;font-weight:600;margin-top:1px}
+.tl-desc{font-size:.78em;color:var(--ink3);margin-top:3px;line-height:1.75}
+
+.tl-tag{display:inline-block;font-size:.64em;padding:3px 10px;border-radius:4px;margin-top:5px;letter-spacing:.5px;font-weight:500}
+.tag-heritage{color:#fff;background:var(--indigo)}
+.tag-museum{color:#fff;background:#8B7BA0}
+.tag-food{color:#fff;background:var(--rust)}
+.tag-drive{color:#fff;background:var(--bamboo)}
+.tag-free{color:var(--bamboo);background:rgba(139,158,130,.1);border:1px solid rgba(139,158,130,.2)}
+.tag-shoot{color:#fff;background:#B07070}
+.tag-spa{color:#fff;background:#C99DC4}
+
+table.bt{width:100%;border-collapse:collapse;font-size:.78em;margin:6px 0}
+table.bt td,table.bt th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+table.bt th{font-size:.7em;color:var(--ink4);font-weight:500;letter-spacing:1px}
+table.bt td:last-child{text-align:right;font-weight:500}
+table.bt .free{color:var(--bamboo)}
+
+.warn{background:rgba(176,112,112,.04);border-left:3px solid var(--d4);border-radius:0 var(--radius) var(--radius) 0;padding:12px 16px;margin:12px 0}
+.warn h4{font-size:.76em;color:var(--d4);font-weight:600;letter-spacing:1px;margin-bottom:3px}
+.warn p,.warn li{font-size:.74em;color:var(--ink3)}
+.warn ul{padding-left:16px}
+
+.tip{background:rgba(123,165,168,.04);border-left:3px solid var(--sky);border-radius:0 var(--radius) var(--radius) 0;padding:12px 16px;margin:12px 0}
+.tip h4{font-size:.76em;color:var(--sky);font-weight:600;letter-spacing:1px;margin-bottom:6px}
+.tip p,.tip li{font-size:.76em;color:var(--ink2);line-height:1.85}
+.tip ul{padding-left:16px;margin-top:4px}
+
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:8px}
+.checklist .ci{font-size:.76em;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.7}
+.checklist .ci::before{content:'';width:14px;height:14px;border:1.5px solid var(--ink4);border-radius:3px;flex-shrink:0;margin-top:3px;opacity:.5}
+
+.lightbox{display:none;position:fixed;inset:0;background:rgba(45,45,45,.93);z-index:2000;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
+.lightbox.active{display:flex}
+.lightbox img{max-width:94%;max-height:90%;object-fit:contain;border-radius:6px}
+
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(255,254,251,.97);backdrop-filter:blur(16px);padding:6px 4px env(safe-area-inset-bottom,6px) 4px;border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+.bnav{display:flex;justify-content:space-around;align-items:center;gap:2px}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;cursor:pointer;font-size:9px;color:var(--ink3);text-decoration:none;letter-spacing:1px;transition:all .25s;border-radius:8px;user-select:none;-webkit-tap-highlight-color:transparent;min-height:42px}
+.bi:hover,.bi:active{background:rgba(176,123,95,.06);color:var(--ink2)}
+.bi.active{color:var(--rust);background:rgba(176,123,95,.08)}
+.bi.active .n{color:var(--rust)}
+.bi .n{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:600;color:var(--ink2);transition:color .25s;line-height:1;pointer-events:none}
+.bi .lbl{font-size:9px;margin-top:2px;opacity:.8;pointer-events:none}
+
+@media(max-width:768px){
+  .bottom-nav{display:block}body{padding-bottom:66px}
+  .hero{padding:40px 16px 32px}.hero h1{font-size:1.65em;letter-spacing:6px}
+  .hero .sub{font-size:.8em;letter-spacing:2px}
+  .tab{padding:10px 11px;font-size:.7em}
+  .container{padding:14px 14px}
+  .checklist{grid-template-columns:1fr}
+  .hero-deco .line{width:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-deco"><span class="line"></span><span class="orn"></span><i>暹罗双城记</i><span class="orn"></span><span class="line"></span></div>
+  <h1>曼谷 · 清迈</h1>
+  <div class="sub">佛国金塔 · 古城慢生活 · 射击与按摩</div>
+  <div class="badges">
+    <span class="badge">五天四夜</span>
+    <span class="badge">7.29 晚 — 8.3 晚</span>
+    <span class="badge">广州出发</span>
+    <span class="badge">两人同行</span>
+    <span class="badge">人均约 ¥6,500</span>
+  </div>
+</div>
+
+<div class="tabs-wrap"><div class="tabs">
+  <div class="tab active" data-day="overview">总览</div>
+  <div class="tab" data-day="day1">壹 · 启程</div>
+  <div class="tab" data-day="day2">贰 · 曼谷</div>
+  <div class="tab" data-day="day3">叁 · 转场</div>
+  <div class="tab" data-day="day4">肆 · 古城</div>
+  <div class="tab" data-day="day5">伍 · 射击</div>
+  <div class="tab" data-day="day6">陆 · 归程</div>
+  <div class="tab" data-day="tips">贴士</div>
+  <div class="tab" data-day="budget">费用</div>
+</div></div>
+
+<div class="container">
+
+<!-- ====== 总览 ====== -->
+<div class="day-section active" id="overview">
+  <div class="day-header"><div class="day-accent" style="background:var(--ink)"></div><div class="day-header-text"><h2>行程总览</h2><div class="date">二〇二六年七月廿九 — 八月初三</div></div></div>
+  <div class="card"><h4>概要</h4>
+    <table class="bt"><tr><th>日</th><th>行程</th><th>宿</th></tr>
+    <tr><td>壹</td><td>下班后广州飞曼谷 · 红眼抵达</td><td>曼谷</td></tr>
+    <tr><td>贰</td><td>大皇宫 · 郑王庙 · 湄南河夜游</td><td>曼谷</td></tr>
+    <tr><td>叁</td><td>暹罗商圈 · 飞抵清迈 · 夜市</td><td>清迈</td></tr>
+    <tr><td>肆</td><td>古城三寺 · 泰式按摩 · 周六夜市</td><td>清迈</td></tr>
+    <tr><td>伍</td><td>射击体验 · 素贴山双龙寺 · 周日夜市</td><td>清迈</td></tr>
+    <tr><td>陆</td><td>艺术家村 · 伴手礼 · 飞回广州</td><td>归</td></tr></table>
+  </div>
+  <div class="card"><h4>三段航班（推荐方案）</h4>
+    <table class="bt"><tr><th>航段</th><th>航班</th><th>时间</th><th>票价/人</th></tr>
+    <tr><td>广州→曼谷</td><td>九元 AQ1265</td><td>21:40→23:40</td><td>¥625</td></tr>
+    <tr><td>曼谷→清迈</td><td>越捷 VZ108</td><td>15:50→17:15</td><td>~¥700</td></tr>
+    <tr><td>清迈→广州</td><td>南航 CZ3034</td><td>18:50→22:35</td><td>¥2,045</td></tr></table>
+    <p style="font-size:.74em;color:var(--ink3);margin-top:6px">💡 省钱替代：回国选春秋 9C8934（21:20→次日01:15）¥1,318，但红眼抵达较累</p>
+  </div>
+  <div class="card"><h4>行程节奏</h4>
+    <p><b>曼谷 2 天</b>：紧凑文化日 + 休闲转场日，主打经典地标<br>
+    <b>清迈 3 天</b>：古城慢逛 + 射击刺激 + 自然疗愈，张弛有度<br>
+    每日留有 2-3 小时弹性，不过累也不过躺</p>
+  </div>
+  <div class="card"><h4>必备提示</h4>
+    <p>免签入境（停留≤60天）· 护照有效期≥6个月 · 入境前 3 天填 <b>TDAC 电子入境卡</b>（免费官方网址 tdac.immigration.go.th）· 备返程机票+酒店订单+现金（单人≥1万泰铢）备查</p>
+  </div>
+</div>
+
+<!-- ====== D1 启程 ====== -->
+<div class="day-section" id="day1">
+  <div class="day-header"><div class="day-accent" style="background:var(--d1)"></div><div class="day-header-text"><h2>壹 · 启程</h2><div class="date">七月廿九 · 周三晚</div><div class="route">广州 → 曼谷素万那普</div></div></div>
+  <div class="summary bg-d1"><div class="summary-bar" style="background:linear-gradient(90deg,var(--d1),transparent)"></div><div class="summary-body"><div class="st">今日</div><p>下班直奔白云机场，红眼航班 3 小时抵泰。落地办电话卡、换泰铢、打车入住，养精蓄锐迎接明天。</p></div></div>
+  <div class="xhs"><div class="xt">小红书 · 落地贴士</div><div class="xc"><b>@泰游星球</b>（2.3万赞）素万那普 B 层有 Airport Rail Link，但深夜停运，建议 Grab 打车至市区约 350-450 泰铢 · 7-11 买 Happy 卡 299 泰铢 7 天无限流量</div></div>
+  <div class="tl-wrap"><div class="tl-wrap-title">行程安排</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">19:00 — 20:30</div><div class="tl-title">下班出发 → 白云机场</div><div class="tl-desc">地铁 3 号线北延段直达机场北，或打车预留 1 小时</div><span class="tl-tag tag-drive">交通</span></div>
+    <div class="tl-item highlight"><div class="tl-time">21:40 — 23:40</div><div class="tl-title">九元航空 AQ1265 广州→曼谷</div><div class="tl-desc">素万那普机场（BKK）· 飞行 3 小时 · 时差 -1 小时</div><span class="tl-tag tag-heritage">¥625</span></div>
+    <div class="tl-item"><div class="tl-time">次日 00:30</div><div class="tl-title">入境 · 取行李</div><div class="tl-desc">出示 TDAC 截图 + 护照 + 返程机票 + 酒店订单</div></div>
+    <div class="tl-item"><div class="tl-time">01:00</div><div class="tl-title">办电话卡 · 换泰铢</div><div class="tl-desc">机场到达厅 7-11 或 AIS/True 柜台 · ATM 取现汇率更优</div></div>
+    <div class="tl-item drive"><div class="tl-time">01:15 — 02:00</div><div class="tl-title">Grab 打车 → 酒店</div><div class="tl-desc">建议住 BTS 沿线（素坤逸/暹罗区），方便明日出行</div><span class="tl-tag tag-drive">~400 泰铢</span></div>
+    <div class="tl-item"><div class="tl-time">02:15</div><div class="tl-title">入住休息</div></div>
+  </div></div>
+  <div class="warn"><h4>提醒</h4><ul><li>廉航无免费餐食，机场吃饱或带零食</li><li>TDAC 务必入境前 3 天内填好（72 小时内）</li><li>备 1 万泰铢现金（约 ¥2000）以防抽查</li></ul></div>
+</div>
+
+<!-- ====== D2 曼谷文化 ====== -->
+<div class="day-section" id="day2">
+  <div class="day-header"><div class="day-accent" style="background:var(--d2)"></div><div class="day-header-text"><h2>贰 · 曼谷</h2><div class="date">七月三十 · 周四</div><div class="route">大皇宫 → 郑王庙 → 湄南河夜游</div></div></div>
+  <div class="summary bg-d2"><div class="summary-bar" style="background:linear-gradient(90deg,var(--d2),transparent)"></div><div class="summary-body"><div class="st">今日</div><p>曼谷经典文化日。大皇宫金碧辉煌，玉佛寺是泰国之魂。郑王庙"黎明寺"登顶俯瞰湄南河。傍晚乘游船赏两岸灯火，晚餐在船上自助。</p></div></div>
+  <div class="xhs"><div class="xt">小红书推荐</div><div class="xc"><b>@曼谷小辣椒</b>（1.8万赞）大皇宫 8:30 开门一定要第一批进，10 点后人山人海 · 郑王庙对岸渡船仅 5 泰铢 · 可租泰服在郑王庙拍大片 ¥100</div></div>
+  <div class="tl-wrap"><div class="tl-wrap-title">行程安排</div>
+  <div class="timeline">
+    <div class="tl-item food"><div class="tl-time">08:00</div><div class="tl-title">酒店早餐</div><div class="tl-desc">路边找 pad thai 泰式炒河粉 / 7-11 三明治</div><span class="tl-tag tag-food">~80 泰铢</span></div>
+    <div class="tl-item drive"><div class="tl-time">08:30 — 09:00</div><div class="tl-title">BTS → 大皇宫</div><div class="tl-desc">Saphan Taksin 站转湄南河快船至 Tha Chang 码头</div><span class="tl-tag tag-drive">船票 30 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">09:00 — 11:30</div><div class="tl-title">大皇宫 · 玉佛寺</div><div class="tl-desc">泰王室象征 · 玉佛寺供奉翡翠玉佛 · 注意着装（长裤/遮肩）</div><span class="tl-tag tag-heritage">门票 500 泰铢</span></div>
+    <div class="tl-item"><div class="tl-time">11:30 — 12:00</div><div class="tl-title">卧佛寺</div><div class="tl-desc">世界最大卧佛（46 米长）· 传统泰式按摩发源地</div><span class="tl-tag tag-heritage">门票 300 泰铢</span></div>
+    <div class="tl-item food"><div class="tl-time">12:00 — 13:00</div><div class="tl-title">午餐 · Thip Samai 炒河粉</div><div class="tl-desc">米其林推荐 · 蛋包炒河粉 · 排队约 20 分钟</div><span class="tl-tag tag-food">~150 泰铢</span></div>
+    <div class="tl-item drive"><div class="tl-time">13:00 — 13:15</div><div class="tl-title">渡船过河 → 郑王庙</div><div class="tl-desc">卧佛寺对面码头 · 5 泰铢渡船</div><span class="tl-tag tag-drive">5 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">13:15 — 15:30</div><div class="tl-title">郑王庙 · 黎明寺</div><div class="tl-desc">登 79 级台阶俯瞰湄南河 · 瓷片拼贴的绚丽塔身 · 可租泰服拍照</div><span class="tl-tag tag-heritage">门票 100 泰铢</span></div>
+    <div class="tl-item"><div class="tl-time">15:30 — 17:30</div><div class="tl-title">回酒店休息</div><div class="tl-desc">避开最热时段 · 补个午觉</div></div>
+    <div class="tl-item food"><div class="tl-time">17:30 — 18:30</div><div class="tl-title">晚餐</div><div class="tl-desc">河边餐厅 · 冬阴功汤 · 芒果糯米饭</div><span class="tl-tag tag-food">~400 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">19:30 — 21:30</div><div class="tl-title">湄南河夜游 + 自助餐</div><div class="tl-desc">璀璨明珠号 / 玛丽莲号 · 两岸大皇宫夜景倒映 · Live 乐队</div><span class="tl-tag tag-heritage">~¥150</span></div>
+    <div class="tl-item"><div class="tl-time">22:00</div><div class="tl-title">回酒店</div></div>
+  </div></div>
+  <div class="warn"><h4>着装</h4><p>大皇宫/卧佛寺/郑王庙：<b>长裤或过膝裙、遮肩上衣</b>，不得穿拖鞋、紧身裤、破洞裤。可在门口租纱笼（押金 200 泰铢）。</p></div>
+</div>
+
+<!-- ====== D3 转场清迈 ====== -->
+<div class="day-section" id="day3">
+  <div class="day-header"><div class="day-accent" style="background:var(--d3)"></div><div class="day-header-text"><h2>叁 · 转场</h2><div class="date">七月卅一 · 周五</div><div class="route">暹罗商圈 → 飞清迈 → 古城夜市</div></div></div>
+  <div class="summary bg-d3"><div class="summary-bar" style="background:linear-gradient(90deg,var(--d3),transparent)"></div><div class="summary-body"><div class="st">今日</div><p>曼谷半日休闲购物，午后飞清迈。1 小时航程抵达泰北玫瑰之城，古城氛围立刻慢下来。晚上逛长康路夜市，吃第一碗 Khao Soi 泰北咖喱面。</p></div></div>
+  <div class="xhs"><div class="xt">小红书推荐</div><div class="xc"><b>@清迈漫游记</b>（9560 赞）清迈机场到古城打车仅 15 分钟 · 周五夜市长康路 Night Bazaar 天天开 · Khao Soi Khun Yai 邓丽君最爱咖喱面</div></div>
+  <div class="tl-wrap"><div class="tl-wrap-title">行程安排</div>
+  <div class="timeline">
+    <div class="tl-item food"><div class="tl-time">08:30</div><div class="tl-title">酒店早餐 · 退房</div></div>
+    <div class="tl-item"><div class="tl-time">09:30 — 12:30</div><div class="tl-title">暹罗商圈</div><div class="tl-desc">Siam Paragon · Central World · 免税店购物 · Big C 买零食伴手礼</div><span class="tl-tag tag-free">购物</span></div>
+    <div class="tl-item food"><div class="tl-time">12:30 — 13:30</div><div class="tl-title">午餐 · 唐人街耀华力路</div><div class="tl-desc">鱼翅羹 · 烤鱼 · 海南鸡饭</div><span class="tl-tag tag-food">~200 泰铢</span></div>
+    <div class="tl-item drive"><div class="tl-time">13:30 — 14:30</div><div class="tl-title">→ 素万那普机场</div><div class="tl-desc">BTS 直达 / 打车</div><span class="tl-tag tag-drive">交通</span></div>
+    <div class="tl-item highlight"><div class="tl-time">15:50 — 17:15</div><div class="tl-title">越捷 VZ108 曼谷→清迈</div><div class="tl-desc">飞行 1 小时 25 分 · 提前 2 小时到机场</div><span class="tl-tag tag-heritage">~¥700</span></div>
+    <div class="tl-item drive"><div class="tl-time">17:15 — 18:00</div><div class="tl-title">清迈机场 → 古城酒店</div><div class="tl-desc">Grab 打车约 150 泰铢 · 建议住古城内或塔佩门附近</div><span class="tl-tag tag-drive">~150 泰铢</span></div>
+    <div class="tl-item food"><div class="tl-time">18:30 — 19:30</div><div class="tl-title">晚餐 · Khao Soi Khun Yai</div><div class="tl-desc">邓丽君最爱的泰北咖喱面 · 椰奶咖喱汤底 + 酥脆炸面 · 60 泰铢/碗</div><span class="tl-tag tag-food">必吃</span></div>
+    <div class="tl-item highlight"><div class="tl-time">20:00 — 22:00</div><div class="tl-title">长康路夜市 Night Bazaar</div><div class="tl-desc">手工艺品 · 泰北小吃 · 街头表演 · 买精油伴手礼 Herb Basics</div><span class="tl-tag tag-free">夜市</span></div>
+    <div class="tl-item"><div class="tl-time">22:30</div><div class="tl-title">回酒店休息</div></div>
+  </div></div>
+  <div class="tip"><h4>航司选择</h4><p>曼谷→清迈廉航众多：越捷 VZ、亚航 FD、皇雀 DD。素万那普（BKK）出发选越捷/亚航；廊曼（DMK）出发选亚航/皇雀。注意两机场相距 50 分钟，别走错！</p></div>
+</div>
+
+<!-- ====== D4 古城+按摩 ====== -->
+<div class="day-section" id="day4">
+  <div class="day-header"><div class="day-accent" style="background:var(--d4)"></div><div class="day-header-text"><h2>肆 · 古城慢游</h2><div class="date">八月初一 · 周六</div><div class="route">三寺巡礼 · 泰式按摩 · 周六夜市</div></div></div>
+  <div class="summary bg-d4"><div class="summary-bar" style="background:linear-gradient(90deg,var(--d4),transparent)"></div><div class="summary-body"><div class="st">今日</div><p>清迈古城慢游日。塔佩门喂鸽子、契迪龙寺看残垣、帕辛寺赏兰纳金碧。午后一场 2 小时泰式按摩洗去疲惫，傍晚宁曼路咖啡馆消磨时光，夜里逛周六夜市 Wua Lai。</p></div></div>
+  <div class="xhs"><div class="xt">小红书推荐</div><div class="xc"><b>@清迈小日子</b>（1.2万赞）塔佩门红墙 + 鸽子超好拍，20 泰铢买鸽粮有人帮你赶鸽子 · 契迪龙寺残垣断壁超有沧桑感 · Let's Relax 按摩连锁可线上预约</div></div>
+  <div class="tl-wrap"><div class="tl-wrap-title">行程安排</div>
+  <div class="timeline">
+    <div class="tl-item food"><div class="tl-time">08:30</div><div class="tl-title">早餐</div><div class="tl-desc">Khao Soi 或豆浆油条 · 街边泰式奶茶 30 泰铢</div><span class="tl-tag tag-food">~80 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">09:00 — 09:30</div><div class="tl-title">塔佩门 Tha Phae Gate</div><div class="tl-desc">古城东门红砖城墙 · 鸽子广场 · 拍照圣地</div><span class="tl-tag tag-free">免费</span></div>
+    <div class="tl-item highlight"><div class="tl-time">09:30 — 10:30</div><div class="tl-title">契迪龙寺 Wat Chedi Luang</div><div class="tl-desc">古城地标 · 1411 年建的残塔 · 城柱殿供奉清迈城柱</div><span class="tl-tag tag-heritage">门票 50 泰铢</span></div>
+    <div class="tl-item"><div class="tl-time">10:30 — 11:30</div><div class="tl-title">帕辛寺 Wat Phra Singh</div><div class="tl-desc">兰纳风格金碧辉煌 · 供奉清迈最重要佛像 Phra Singh</div><span class="tl-tag tag-heritage">免费</span></div>
+    <div class="tl-item food"><div class="tl-time">11:30 — 12:30</div><div class="tl-title">午餐 · Blue Noodle</div><div class="tl-desc">炖到脱骨的牛肉船面 · 网红排队店</div><span class="tl-tag tag-food">~120 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">13:30 — 15:30</div><div class="tl-title">💆 泰式按摩 SPA</div><div class="tl-desc">Let's Relax / Health Land / Fah Lanna Spa · 2 小时泰式+精油 · 线上预约享折扣</div><span class="tl-tag tag-spa">~600-800 泰铢</span></div>
+    <div class="tl-item"><div class="tl-time">16:00 — 17:30</div><div class="tl-title">宁曼路 Nimman</div><div class="tl-desc">Ristr8to 拉花冠军咖啡 · Graph Café 氮气冷萃 · One Nimman 文创街区</div><span class="tl-tag tag-free">咖啡</span></div>
+    <div class="tl-item food"><div class="tl-time">18:00 — 19:00</div><div class="tl-title">晚餐 · Ginger Farm Kitchen</div><div class="tl-desc">有机农场直供 · 泰北菜 · 一号农场餐厅</div><span class="tl-tag tag-food">~400 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">19:30 — 22:00</div><div class="tl-title">周六夜市 Wua Lai Walking Street</div><div class="tl-desc">清迈两大夜市之一 · 南门 Wua Lai 路 · 手工艺品最丰富 · 烤鱿鱼蛋会爆浆</div><span class="tl-tag tag-free">夜市</span></div>
+    <div class="tl-item"><div class="tl-time">22:30</div><div class="tl-title">回酒店</div></div>
+  </div></div>
+  <div class="tip"><h4>按摩推荐</h4><ul><li><b>Let's Relax</b>：连锁，环境好，宁曼路/古城都有分店，可官网预约</li><li><b>Health Land</b>：性价比之王，老牌 2 小时泰式按摩约 500 泰铢</li><li><b>Fah Lanna Spa</b>：古城口碑店，氛围更精致</li></ul></div>
+</div>
+
+<!-- ====== D5 射击+自然 ====== -->
+<div class="day-section" id="day5">
+  <div class="day-header"><div class="day-accent" style="background:var(--d5)"></div><div class="day-header-text"><h2>伍 · 射击日</h2><div class="date">八月初二 · 周日</div><div class="route">实弹射击 · 素贴山双龙寺 · 周日夜市</div></div></div>
+  <div class="summary bg-d5"><div class="summary-bar" style="background:linear-gradient(90deg,var(--d5),transparent)"></div><div class="summary-body"><div class="st">今日</div><p>刺激与治愈并存。上午射击场真枪实弹，下午素贴山双龙寺俯瞰清迈全景。傍晚赶上周日夜市——清迈最大的夜市，从塔佩门一路延伸到古城。</p></div></div>
+  <div class="xhs"><div class="xt">小红书推荐</div><div class="xc"><b>@雇佣兵联盟</b>（8800 赞）清迈射击体验远超曼谷！教练会教你上膛，不像曼谷只让你扣扳机 · 双龙寺缆车 50 泰铢 · 周日夜市是清迈最大夜市</div></div>
+  <div class="tl-wrap"><div class="tl-wrap-title">行程安排</div>
+  <div class="timeline">
+    <div class="tl-item food"><div class="tl-time">08:30</div><div class="tl-title">早餐</div></div>
+    <div class="tl-item drive"><div class="tl-time">09:00 — 09:30</div><div class="tl-title">→ 射击场</div><div class="tl-desc">333 Shooting Tha Pae（市中心塔佩门店，方便）/ 或 Shooting Club 湄林店（需包车 30 分钟）</div><span class="tl-tag tag-drive">交通</span></div>
+    <div class="tl-item highlight"><div class="tl-time">09:30 — 11:30</div><div class="tl-title">🔫 实弹射击体验</div><div class="tl-desc">手枪+步枪组合 · 教练全程指导 · 清迈教练会教你装弹上膛，体验感佳 · 套餐 30 发约 ¥375</div><span class="tl-tag tag-shoot">~¥375/人</span></div>
+    <div class="tl-item food"><div class="tl-time">11:30 — 12:30</div><div class="tl-title">午餐</div><div class="tl-desc">射击场附近 · 泰北香肠 + 青椒酱</div><span class="tl-tag tag-food">~120 泰铢</span></div>
+    <div class="tl-item drive"><div class="tl-time">13:00 — 14:00</div><div class="tl-title">→ 素贴山</div><div class="tl-desc">双条车 30 泰铢/人上山 · 15 公里盘山路</div><span class="tl-tag tag-drive">双条车</span></div>
+    <div class="tl-item highlight"><div class="tl-time">14:00 — 16:00</div><div class="tl-title">双龙寺 Wat Phra That</div><div class="tl-desc">清迈最神圣寺庙 · 金顶耀眼 · 缆车 50 泰铢或徒步 300 级 · 俯瞰清迈全景</div><span class="tl-tag tag-heritage">门票 30 泰铢</span></div>
+    <div class="tl-item"><div class="tl-time">16:00 — 16:30</div><div class="tl-title">啪啦寺 Wat Pa Lat</div><div class="tl-desc">素贴山半山禅修寺 · 瀑布声超治愈 · 小众秘境</div><span class="tl-tag tag-free">免费</span></div>
+    <div class="tl-item drive"><div class="tl-time">16:30 — 17:30</div><div class="tl-title">下山 → 古城</div></div>
+    <div class="tl-item food"><div class="tl-time">18:00 — 19:00</div><div class="tl-title">晚餐</div><div class="tl-desc">Huen Muan Jai 泰北菜 · Khao Soi 咖喱面</div><span class="tl-tag tag-food">~300 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">19:00 — 22:00</div><div class="tl-title">周日步行街夜市</div><div class="tl-desc">清迈最大夜市！塔佩门→古城中心全长 1 公里 · 手工/绘画/音乐/美食应有尽有</div><span class="tl-tag tag-free">夜市</span></div>
+    <div class="tl-item"><div class="tl-time">22:30</div><div class="tl-title">回酒店</div></div>
+  </div></div>
+  <div class="warn"><h4>射击注意</h4><ul><li>需带护照登记</li><li>穿封闭鞋、长袖长裤更安全</li><li>近视记得戴眼镜（瞄准需要）</li><li>孕妇、心脏病患者不建议参与</li><li>清迈射击场体验普遍优于曼谷（教练更耐心）</li></ul></div>
+</div>
+
+<!-- ====== D6 归程 ====== -->
+<div class="day-section" id="day6">
+  <div class="day-header"><div class="day-accent" style="background:var(--d6)"></div><div class="day-header-text"><h2>陆 · 归程</h2><div class="date">八月初三 · 周一</div><div class="route">艺术家村 · 伴手礼 · 飞回广州</div></div></div>
+  <div class="summary bg-d6"><div class="summary-bar" style="background:linear-gradient(90deg,var(--d6),transparent)"></div><div class="summary-body"><div class="st">今日</div><p>轻松收尾日。上午逛艺术家村买手作伴手礼，中午最后来一碗 Khao Soi，下午飞回广州。晚上到家，正好次日上班。</p></div></div>
+  <div class="tl-wrap"><div class="tl-wrap-title">行程安排</div>
+  <div class="timeline">
+    <div class="tl-item food"><div class="tl-time">08:30</div><div class="tl-title">酒店早餐 · 退房</div><span class="tl-tag tag-food">~80 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">09:30 — 11:30</div><div class="tl-title">Baan Kang Wat 艺术家村</div><div class="tl-desc">清迈最有腔调的手作社区 · 陶艺/木雕/蝶豆花茶 · 买伴手礼绝佳</div><span class="tl-tag tag-free">免费</span></div>
+    <div class="tl-item"><div class="tl-time">11:30 — 12:00</div><div class="tl-title">Herb Basics 精油店</div><div class="tl-desc">清迈本土品牌 · 精油/护手霜/香薰 · 伴手礼推荐</div></div>
+    <div class="tl-item food"><div class="tl-time">12:00 — 13:00</div><div class="tl-title">告别餐 · Khao Soi 最后一碗</div><span class="tl-tag tag-food">~100 泰铢</span></div>
+    <div class="tl-item drive"><div class="tl-time">14:00 — 14:30</div><div class="tl-title">→ 清迈机场</div><div class="tl-desc">提前 2.5 小时 · 办退税（若有）</div><span class="tl-tag tag-drive">~150 泰铢</span></div>
+    <div class="tl-item highlight"><div class="tl-time">18:50 — 22:35</div><div class="tl-title">南航 CZ3034 清迈→广州</div><div class="tl-desc">飞行 2 小时 45 分 · 直飞 · 时差 +1 小时</div><span class="tl-tag tag-heritage">¥2,045</span></div>
+    <div class="tl-item"><div class="tl-time">23:30</div><div class="tl-title">到家 💤</div></div>
+  </div></div>
+  <div class="tip"><h4>退税</h4><p>同一店铺消费满 2000 泰铢可办退税 · 机场 VAT Refund 柜台办理 · 需出示护照+退税单+商品 · 退 7% 增值税</p></div>
+</div>
+
+<!-- ====== 贴士：注意事项+物品清单 ====== -->
+<div class="day-section" id="tips">
+  <div class="day-header"><div class="day-accent" style="background:var(--rust)"></div><div class="day-header-text"><h2>贴士</h2><div class="date">注意事项 · 物品清单</div></div></div>
+
+  <div class="warn"><h4>⚠️ 入境必备（缺一不可）</h4>
+    <ul>
+      <li><b>护照</b>：有效期≥6 个月，至少 2 页空白</li>
+      <li><b>TDAC 电子入境卡</b>：入境前 3 天内于官方网址 tdac.immigration.go.th 免费填报，截图保存二维码</li>
+      <li><b>返程机票行程单</b>：纸质或电子版备查</li>
+      <li><b>酒店订单</b>：全程住宿证明</li>
+      <li><b>现金</b>：单人≥1 万泰铢（约 ¥2000）/ 家庭≥2 万泰铢，人民币/美元/泰铢均可，防抽查</li>
+      <li>免签停留 60 天，但勿频繁短期往返以免被疑非法务工</li>
+    </ul>
+  </div>
+
+  <div class="tip"><h4>🛡️ 安全与健康</h4>
+    <ul>
+      <li><b>雨季</b>：7-8 月是雨季，阵雨来得快去得也快，随身带折叠伞</li>
+      <li><b>防蚊</b>：雨季登革热风险高，备驱蚊液（当地 7-11 买 Off! 即可）</li>
+      <li><b>防晒</b>：紫外线强，SPF50+ 防晒霜每 2 小时补涂</li>
+      <li><b>饮水</b>：勿饮生水，买矿泉水（7-11 5 泰铢/瓶）</li>
+      <li><b>肠胃</b>：备蒙脱石散、藿香正气水，街边冰块慎用</li>
+      <li><b>交通</b>：租摩托需国际驾照+头盔，建议用 Grab/Bolt 打车更安全</li>
+      <li><b>大麻</b>：泰国大麻合法化，注意辨别含大麻食品（绿色叶子标志）！误食回国可能涉刑</li>
+    </ul>
+  </div>
+
+  <div class="tip"><h4>🙏 文化礼仪</h4>
+    <ul>
+      <li><b>寺庙着装</b>：长裤/过膝裙、遮肩上衣、脱鞋进入，不可穿紧身裤/破洞裤/拖鞋</li>
+      <li><b>尊重僧侣</b>：女性不可触碰僧侣，递物需经男性转交或放桌上</li>
+      <li><b>勿摸头</b>：头部神圣，不可摸他人头部（含小孩）</li>
+      <li><b>王室</b>：不议论、不亵渎泰王及王室画像，电影前需起立听颂歌</li>
+      <li><b>小费</b>：按摩 50-100 泰铢，酒店打扫 20 泰铢/天，餐厅无需</li>
+      <li><b>合十礼</b>：双手合十微笑说 "สวัสดี"（萨瓦迪卡）</li>
+    </ul>
+  </div>
+
+  <div class="tip"><h4>💡 实用贴士</h4>
+    <ul>
+      <li><b>电话卡</b>：AIS/True/DTAC Happy 卡 7 天无限流量 299 泰铢，机场或 7-11 购买</li>
+      <li><b>支付</b>：部分商家支持支付宝/微信，但现金更通用，建议换 5000-8000 泰铢</li>
+      <li><b>打车</b>：Grab（东南亚滴滴）/ Bolt（更便宜）/ 双条车市区 30 泰铢/人</li>
+      <li><b>电压</b>：220V，国标两孔插座通用，三孔需转换头</li>
+      <li><b>时差</b>：泰国比中国慢 1 小时</li>
+      <li><b>退税</b>：单店满 2000 泰铢可办 7% 退税</li>
+    </ul>
+  </div>
+
+  <div class="card"><h4>🎒 物品清单</h4>
+    <div class="checklist">
+      <div class="ci">护照 + 复印件</div>
+      <div class="ci">身份证</div>
+      <div class="ci">返程机票行程单（打印）</div>
+      <div class="ci">酒店订单（打印）</div>
+      <div class="ci">TDAC 截图</div>
+      <div class="ci">现金（人民币/泰铢）</div>
+      <div class="ci">银行卡 + 信用卡</div>
+      <div class="ci">充电宝（飞机可携带）</div>
+      <div class="ci">转换插头（三孔电器）</div>
+      <div class="ci">手机 + 充电器</div>
+      <div class="ci">防晒霜 SPF50+</div>
+      <div class="ci">墨镜 / 遮阳帽</div>
+      <div class="ci">折叠伞（雨季必备）</div>
+      <div class="ci">薄外套（商场/飞机冷气足）</div>
+      <div class="ci">长裤（进寺庙用）</div>
+      <div class="ci">舒适凉鞋/运动鞋</div>
+      <div class="ci">泳衣（酒店泳池）</div>
+      <div class="ci">驱蚊液</div>
+      <div class="ci">常用药（肠胃/感冒/创可贴）</div>
+      <div class="ci">口罩</div>
+      <div class="ci">密封袋（装湿衣物）</div>
+      <div class="ci">小背包</div>
+      <div class="ci">自拍杆</div>
+      <div class="ci">环保购物袋</div>
+    </div>
+  </div>
+
+  <div class="warn"><h4>⚠️ 特别提醒：大麻识别</h4>
+    <p>泰国已将大麻从毒品名单移除，街边饮品/食品可能含大麻成分。购买时注意看包装是否有<b>绿色大麻叶标志</b>或 "Cannabis/Kana" 字样。<b>误食回国在国内仍属违法</b>，海关抽检可能入刑！</p>
+  </div>
+</div>
+
+<!-- ====== 费用 ====== -->
+<div class="day-section" id="budget">
+  <div class="day-header"><div class="day-accent" style="background:var(--ink3)"></div><div class="day-header-text"><h2>费用</h2><div class="date">两人 · 五天四夜 · 含出发归程</div></div></div>
+  <div class="card"><h4>✈️ 机票 ¥6,740</h4><table class="bt"><tr><th>航段</th><th>航班</th><th>2人</th></tr><tr><td>广州→曼谷</td><td>九元 AQ1265</td><td>¥1,250</td></tr><tr><td>曼谷→清迈</td><td>越捷 VZ108</td><td>~¥1,400</td></tr><tr><td>清迈→广州</td><td>南航 CZ3034</td><td>¥4,090</td></tr></table>
+  <p style="font-size:.72em;color:var(--ink3);margin-top:6px">💡 省钱方案：回国改春秋 9C8934（红眼）省 ¥1,454 · 曼谷→清迈提前订廉航可低至 ¥300/人</p>
+  </div>
+  <div class="card"><h4>🏨 住宿 ¥1,450</h4><table class="bt"><tr><th>城市</th><th>晚数</th><th>2人</th></tr><tr><td>曼谷（BTS 沿线中档）</td><td>2 晚</td><td>¥700</td></tr><tr><td>清迈（古城内中档）</td><td>3 晚</td><td>¥750</td></tr></table>
+  <p style="font-size:.72em;color:var(--ink3);margin-top:6px">推荐：曼谷素坤逸/暹罗区 · 清迈古城内或塔佩门附近，步行可达景点夜市</p>
+  </div>
+  <div class="card"><h4>🎫 门票与体验 ¥1,550</h4><table class="bt"><tr><th>项目</th><th>2人</th></tr><tr><td>大皇宫门票</td><td>¥200</td></tr><tr><td>卧佛寺</td><td>¥120</td></tr><tr><td>郑王庙</td><td>¥40</td></tr><tr><td>双龙寺 + 缆车</td><td>¥40</td></tr><tr><td>契迪龙寺</td><td>¥20</td></tr><tr><td>湄南河夜游+晚餐</td><td>¥300</td></tr><tr><td>🔫 射击体验</td><td>¥750</td></tr><tr><td>💆 泰式按摩 2 小时</td><td>¥280</td></tr></table></div>
+  <div class="card"><h4>🍜 餐饮 ~¥1,400</h4><p>日均约 ¥280 · 含特色餐（Khao Soi、船面、夜市小吃）</p></div>
+  <div class="card"><h4>🚗 当地交通 ~¥400</h4><p>Grab 打车 + 双条车 + BTS + 湄南河船 · 5 天</p></div>
+  <div class="card"><h4>📱 其他 ~¥620</h4><table class="bt"><tr><td>电话卡 ×2</td><td>¥120</td></tr><tr><td>伴手礼</td><td>¥400</td></tr><tr><td>小费</td><td>¥100</td></tr></table></div>
+  <div class="card" style="background:linear-gradient(135deg,var(--warm),var(--card))"><h4 style="color:var(--rust)">合计 ~¥12,160 · 人均 ~¥6,080</h4><p style="color:var(--ink3);font-size:.76em">选红眼回国航班 + 廉航提前订，可压至人均 ~¥5,200 · 升级 SPA/米其林约人均 ¥7,500</p></div>
+  
+  <div class="tip"><h4>💡 省钱技巧</h4>
+    <ul>
+      <li>机票提前 4-6 周订，周二出发最便宜</li>
+      <li>曼谷→清迈廉航提前订可低至 ¥300/人（越捷/亚航大促）</li>
+      <li>清迈消费比曼谷低 20-30%，多在清迈花</li>
+      <li>夜市吃晚餐比餐厅便宜一半，味道更地道</li>
+      <li>7-11 买饮料零食比景区便宜 3-5 倍</li>
+      <li>按摩选 Health Land 老牌，性价比最高</li>
+      <li>双条车比嘟嘟车便宜，上车前谈好价</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<nav class="bottom-nav"><div class="bnav">
+  <a class="bi active" data-day="overview"><span class="n">览</span><span class="lbl">总览</span></a>
+  <a class="bi" data-day="day1"><span class="n">壹</span><span class="lbl">启程</span></a>
+  <a class="bi" data-day="day2"><span class="n">贰</span><span class="lbl">曼谷</span></a>
+  <a class="bi" data-day="day3"><span class="n">叁</span><span class="lbl">转场</span></a>
+  <a class="bi" data-day="day4"><span class="n">肆</span><span class="lbl">古城</span></a>
+  <a class="bi" data-day="day5"><span class="n">伍</span><span class="lbl">射击</span></a>
+  <a class="bi" data-day="day6"><span class="n">陆</span><span class="lbl">归程</span></a>
+  <a class="bi" data-day="tips"><span class="n">贴</span><span class="lbl">贴士</span></a>
+  <a class="bi" data-day="budget"><span class="n">费</span><span class="lbl">费用</span></a>
+</div></nav>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lightbox-img" src="" alt=""></div>
+
+<script>
+function switchDay(d){
+  document.querySelectorAll('.day-section').forEach(function(s){s.classList.remove('active')});
+  document.querySelectorAll('.tab,.bi').forEach(function(t){t.classList.remove('active')});
+  var s=document.getElementById(d);if(s)s.classList.add('active');
+  document.querySelectorAll('[data-day="'+d+'"]').forEach(function(e){e.classList.add('active')});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab,.bi').forEach(function(e){
+  e.addEventListener('click',function(ev){
+    ev.preventDefault();
+    var t=ev.currentTarget;
+    var d=t.getAttribute('data-day');
+    if(d) switchDay(d);
+  });
+});
+</script>
+</body>
+</html>
